@@ -18,8 +18,11 @@ import time
 from pathlib import Path
 
 import chromadb
+from dotenv import load_dotenv
 import frontmatter
 import ollama
+
+load_dotenv(Path(__file__).parent / ".env")  # IP server để trong .env, không commit
 
 DATA_DIR = Path(__file__).parent / "data"
 DB_DIR = Path(os.environ.get("VECTORDB_DIR", Path(__file__).parent / "vectordb"))

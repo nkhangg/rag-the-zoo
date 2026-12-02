@@ -4,10 +4,12 @@ Stack: **Ollama** (LLM + embedding, free) · **ChromaDB** (vector DB) · **Pytho
 
 ## Server model
 
-Ollama chạy trên server riêng, máy local chỉ gọi API (không cần cài Ollama ở local):
+Ollama chạy trên server riêng, máy local chỉ gọi API (không cần cài Ollama ở local).
+Địa chỉ server ghi trong file `.env`, file này **không commit**:
 
 ```bash
-export OLLAMA_HOST=http://localhost:11434
+cp .env.example .env
+# sửa trong .env: OLLAMA_HOST=http://<ip-server>:11434
 ```
 
 - Model: `bge-m3` (embedding, 1024 chiều) · `qwen3:4b-instruct` (LLM)
@@ -86,12 +88,12 @@ docker compose run --rm app python ask.py         # hỏi liên tục
 - Model nằm trong image, không có trong git. Máy deploy sẽ tự tải model lúc `docker compose build`.
 - Muốn deploy mà máy đích không cần mạng: build xong thì `docker save rag-learning-ollama rag-learning-app | gzip > rag-images.tgz`, chép file sang rồi `docker load < rag-images.tgz`.
 - Image build trên Mac (arm64) **không chạy được** trên server x86. Hãy build ngay trên máy đích, hoặc dùng `docker buildx build --platform linux/amd64`.
-- Muốn dùng Ollama ở server khác: đặt `OLLAMA_HOST=http://<server>:11434` trong `.env`, rồi chạy `docker compose run --rm --no-deps app python ingest.py`.
+- Muốn app trong Docker gọi Ollama ở server khác: đặt `DOCKER_OLLAMA_HOST=http://<server>:11434` trong `.env`, rồi chạy `docker compose run --rm --no-deps app python ingest.py`.
 
 **Chạy không cần Docker:**
 ```bash
 python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt
-export OLLAMA_HOST=http://<server>:11434
+cp .env.example .env   # sửa OLLAMA_HOST trong .env
 python ingest.py
 python ask.py "Giá vé Thảo Cầm Viên bao nhiêu?"   # thêm -k 6, --show-context nếu cần
 ```

@@ -5,7 +5,7 @@
 #   docker compose run --rm app python ingest.py # nạp dữ liệu → ./vectordb
 #
 # Muốn dùng Ollama ở server khác thay vì bản đóng gói:
-#   đặt OLLAMA_HOST=http://<server>:11434 trong .env, rồi chạy app với --no-deps.
+#   đặt DOCKER_OLLAMA_HOST=http://<server>:11434 trong .env, rồi chạy app với --no-deps.
 
 services:
   ollama:
@@ -34,7 +34,8 @@ services:
       - path: .env
         required: false
     environment:
-      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+      # Trong Docker mặc định gọi Ollama đóng gói kèm; muốn gọi server khác thì đặt DOCKER_OLLAMA_HOST trong .env
+      OLLAMA_HOST: ${DOCKER_OLLAMA_HOST:-http://ollama:11434}
       EMBED_MODEL: ${EMBED_MODEL:-bge-m3}
       LLM_MODEL: ${LLM_MODEL:-qwen3:4b-instruct}
     volumes:

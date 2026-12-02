@@ -18,7 +18,10 @@ import time
 from pathlib import Path
 
 import chromadb
+from dotenv import load_dotenv
 import ollama
+
+load_dotenv(Path(__file__).parent / ".env")  # IP server để trong .env, không commit
 
 DB_DIR = Path(os.environ.get("VECTORDB_DIR", Path(__file__).parent / "vectordb"))
 COLLECTION = "zoo_vn"
@@ -30,7 +33,7 @@ SYSTEM_PROMPT = """Bạn là trợ lý về sở thú, vườn quốc gia, khu b
 
 Quy tắc:
 1. CHỈ trả lời dựa trên phần TÀI LIỆU được cung cấp. Không dùng hiểu biết bên ngoài.
-2. Nếu tài liệu không có thông tin để trả lời, nói rõ: "Mình không tìm thấy thông tin này trong tài liệu." Không được bịa.
+2. Không được bịa. CHỈ KHI tài liệu hoàn toàn không liên quan đến câu hỏi thì mới trả lời đúng một câu: "Mình không tìm thấy thông tin này trong tài liệu." Nếu đã trả lời được (dù chỉ một phần) thì KHÔNG thêm câu đó; thiếu phần nào thì nói ngắn gọn phần đó không có trong tài liệu.
 3. Luôn trả lời bằng tiếng Việt, ngắn gọn, đúng trọng tâm.
 4. Ghi số nguồn trong ngoặc vuông sau ý lấy từ tài liệu, ví dụ [1] hoặc [2][3].
 5. Với giá vé, giờ mở cửa, tình trạng hoạt động: nêu ngày cập nhật của tài liệu và nhắc người dùng kiểm tra lại với đơn vị.
@@ -115,6 +118,11 @@ def main():
     except Exception:
         sys.exit(f"Chưa có dữ liệu trong {args.db}. Chạy `python ingest.py` trước.")
     client = ollama.Client(host=OLLAMA_HOST, timeout=900)
+    try:
+        client.list()
+    except Exception:
+        sys.exit(f"Không kết nối được Ollama tại {OLLAMA_HOST}.\n"
+                 f"Đặt đúng server, vd: export OLLAMA_HOST=http://<server>:11434")
 
     if args.question:
         answer(col, client, " ".join(args.question), args.k, args.show_context)
