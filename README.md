@@ -7,7 +7,7 @@ Stack: **Ollama** (LLM + embedding, free) · **ChromaDB** (vector DB) · **Pytho
 Ollama chạy trên server riêng, máy local chỉ gọi API (không cần cài Ollama ở local):
 
 ```bash
-export OLLAMA_HOST=http://172.18.2.108:11434
+export OLLAMA_HOST=http://localhost:11434
 ```
 
 - Model: `bge-m3` (embedding, 1024 chiều) · `qwen3:4b-instruct` (LLM)
@@ -96,9 +96,9 @@ python ingest.py
 python ask.py "Giá vé Thảo Cầm Viên bao nhiêu?"   # thêm -k 6, --show-context nếu cần
 ```
 
-> **Lỗi `Connection timed out` khi chạy trong container, dù máy host vẫn gọi được server:** thường là do một mạng Docker khác trên máy đang chiếm dải IP chứa IP server (vd mạng `172.18.0.0/16` sẽ "nuốt" `172.18.2.108`). Xem bằng
+> **Lỗi `Connection timed out` khi chạy trong container, dù máy host vẫn gọi được server:** thường là do một mạng Docker khác trên máy đang chiếm dải IP chứa IP server (vd server ở `172.18.x.x` mà máy có mạng Docker `172.18.0.0/16` thì gói tin sẽ bị mạng đó "nuốt"). Xem bằng
 > `docker network ls -q | xargs docker network inspect --format '{{.Name}} {{range .IPAM.Config}}{{.Subnet}}{{end}}'`
-> rồi xoá hoặc đổi subnet mạng đó, hoặc đặt `default-address-pools` trong cấu hình Docker daemon để tránh dải 172.18.x.
+> rồi xoá hoặc đổi subnet mạng đó, hoặc đặt `default-address-pools` trong cấu hình Docker daemon để tránh dải đó.
 
 ## Cấu trúc thư mục
 
