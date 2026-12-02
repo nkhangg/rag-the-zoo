@@ -1,0 +1,8 @@
+venv/
+vectordb/
+*.log
+.env
+__pycache__/
+*.png
+diagram.html
+.git/

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background: #fff; color: #222; width: 1400px; padding: 40px 48px 48px;
+  }
+  h1 { font-size: 34px; text-align: center; margin-bottom: 6px; }
+  .sub { text-align: center; color: #666; font-size: 18px; margin-bottom: 32px; }
+
+  .stage {
+    border-radius: 16px; padding: 18px 22px 22px; margin-bottom: 14px;
+    border: 2px solid; position: relative;
+  }
+  .stage h2 { font-size: 21px; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .badge { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 99px; color: #fff; }
+  .row { display: flex; align-items: center; }
+  .box {
+    flex: 1; background: #fff; border: 2px solid; border-radius: 12px;
+    padding: 14px 12px; text-align: center; font-size: 17px; line-height: 1.4; min-height: 96px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .box b { font-size: 18px; }
+  .box small { color: #555; font-size: 14px; }
+  .box .ico { font-size: 26px; margin-bottom: 4px; }
+  .arrow { width: 42px; text-align: center; font-size: 26px; font-weight: bold; flex: none; }
+
+  .setup  { background: #F6F2FD; border-color: #7E57C2; }
+  .setup  .box { border-color: #B39DDB; } .setup .arrow, .setup h2 { color: #4527A0; }
+  .setup  .badge { background: #7E57C2; }
+  .index  { background: #F1F7FE; border-color: #1E88E5; }
+  .index  .box { border-color: #90CAF9; } .index .arrow, .index h2 { color: #0D47A1; }
+  .index  .badge { background: #1E88E5; }
+  .query  { background: #F2FAF2; border-color: #43A047; }
+  .query  .box { border-color: #A5D6A7; } .query .arrow, .query h2 { color: #1B5E20; }
+  .query  .badge { background: #43A047; }
+
+  .down { text-align: center; font-size: 28px; color: #888; line-height: 1; margin: -4px 0 10px; }
+
+  .db-wrap { display: flex; justify-content: center; align-items: center; gap: 18px; margin: 0 0 14px; }
+  .db {
+    background: #FFF3E0; border: 3px solid #FB8C00; color: #E65100;
+    border-radius: 50% / 22%; padding: 22px 46px; text-align: center; font-size: 19px; font-weight: 700;
+  }
+  .db small { display: block; font-weight: 400; color: #8D4A00; font-size: 14px; }
+  .db-note { color: #8D4A00; font-size: 16px; max-width: 360px; }
+  .db-arrow { font-size: 28px; color: #FB8C00; font-weight: bold; }
+
+  .hl { background: #FFF8C4; border-color: #F9A825 !important; }
+  .final { background: #C8E6C9; border-color: #2E7D32 !important; border-width: 3px; }
+
+  .tips { display: flex; gap: 14px; margin-top: 18px; }
+  .tip { flex: 1; background: #FAFAFA; border: 1px dashed #BBB; border-radius: 12px; padding: 14px 16px; font-size: 15.5px; line-height: 1.45; }
+  .tip b { display: block; margin-bottom: 4px; font-size: 16px; }
+</style>
+</head>
+<body>
+  <h1>Quy trình RAG — chạy local, miễn phí</h1>
+  <div class="sub">Ollama (LLM + embedding) · ChromaDB (vector DB) · Python</div>
+
+  <!-- 0. SETUP -->
+  <div class="stage setup">
+    <h2><span class="badge">BƯỚC 0</span> ⚙️ Setup — làm 1 lần</h2>
+    <div class="row">
+      <div class="box"><div class="ico">📦</div><b>Cài Ollama</b><small>curl … install.sh | sh</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><div class="ico">⬇️</div><b>Kéo model</b><small>qwen3:4b (LLM) · bge-m3 (embedding)</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><div class="ico">🐍</div><b>Môi trường Python</b><small>venv · pip install ollama chromadb</small></div>
+    </div>
+  </div>
+  <div class="down">▼</div>
+
+  <!-- 1. INDEXING -->
+  <div class="stage index">
+    <h2><span class="badge">BƯỚC 1</span> 📥 Indexing — nạp dữ liệu <small style="font-weight:400;color:#555;font-size:15px">(chạy lại khi data thay đổi · ingest.py)</small></h2>
+    <div class="row">
+      <div class="box"><div class="ico">📄</div><b>Tài liệu gốc</b><small>PDF · DOCX · TXT · Web<br>bỏ vào ./data</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><div class="ico">🧹</div><b>Đọc &amp; làm sạch</b><small>trích text, bỏ rác</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><div class="ico">✂️</div><b>Chunking</b><small>300–800 từ / đoạn<br>overlap 10–20%</small></div>
+      <div class="arrow">→</div>
+      <div class="box hl"><div class="ico">🔢</div><b>Embedding</b><small>bge-m3 → vector</small></div>
+    </div>
+  </div>
+  <div class="down">▼ lưu vector</div>
+
+  <!-- DB -->
+  <div class="db-wrap">
+    <div class="db">🗄️ ChromaDB<small>./vectordb — lưu trên ổ đĩa</small></div>
+    <div class="db-arrow">⇢</div>
+    <div class="db-note">Bước 2 tra cứu vào đây để lấy các đoạn liên quan nhất</div>
+  </div>
+  <div class="down">▼ tra cứu</div>
+
+  <!-- 2. QUERY -->
+  <div class="stage query">
+    <h2><span class="badge">BƯỚC 2</span> 💬 Hỏi đáp — Retrieval + Generation <small style="font-weight:400;color:#555;font-size:15px">(ask.py)</small></h2>
+    <div class="row">
+      <div class="box"><div class="ico">❓</div><b>Câu hỏi</b><small>"Bảo hành bao lâu?"</small></div>
+      <div class="arrow">→</div>
+      <div class="box hl"><div class="ico">🔢</div><b>Embed câu hỏi</b><small>CÙNG model bge-m3</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><div class="ico">🔍</div><b>Tìm top-k</b><small>lấy 3–5 chunk<br>giống nhất</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><div class="ico">📝</div><b>Ghép prompt</b><small>context + câu hỏi</small></div>
+      <div class="arrow">→</div>
+      <div class="box"><div class="ico">🤖</div><b>LLM</b><small>qwen3:4b</small></div>
+      <div class="arrow">→</div>
+      <div class="box final"><div class="ico">✅</div><b>Trả lời</b><small>+ nguồn trích dẫn</small></div>
+    </div>
+  </div>
+
+  <div class="tips">
+    <div class="tip"><b>🟨 Cùng một model embedding</b>Lúc lưu và lúc hỏi phải dùng chung model. Đổi model thì phải chạy lại bước 1.</div>
+    <div class="tip"><b>✂️ Kích thước chunk</b>To quá thì tìm kém chính xác, nhỏ quá thì mất ngữ cảnh. Thử vài kích cỡ rồi so kết quả.</div>
+    <div class="tip"><b>🛑 Chống bịa</b>Dặn LLM trong prompt: "Chỉ trả lời dựa trên context, không biết thì nói không biết."</div>
+  </div>
+</body>
+</html>
